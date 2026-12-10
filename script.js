@@ -139,7 +139,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[data-hIl-input]', hIlInput);
 
                 let element = document.getElementById('h-il-input');
-                if (element) element.textContent = hIlInput;
+                if (element) element.textContent = Number(hIlInput) + 5.0;
             }
 
             if (this.hasAttribute('data-hG-input')) {
@@ -661,9 +661,10 @@ for (let elem = 0; elem < inputs.length; elem++){
             }
 
             if (hGeom && hIlInput && h2 && hL) {
-                hTr = Number(hGeom) + Number(hIlInput) + 20 + Number(h2) + Number(hL);
+				let hIlInputTrue = Number(hIlInput) + 5;
+                hTr = Number(hGeom) + hIlInputTrue + 20 + Number(h2) + Number(hL);
                 hTr = Number(hTr.toFixed(2))
-                let text = Number(hGeom.toFixed(1)) + " + " + hIlInput + " + 20 + " + h2 + " + " + Number(hL.toFixed(3)) + " = " + hTr;
+                let text = Number(hGeom.toFixed(1)) + " + " + hIlInputTrue + " + 20 + " + h2 + " + 8 + " + Number(hL.toFixed(3)) + " = " + hTr;
                 const element = document.getElementById('htr-sum-text');
                 if (element) element.textContent = text;
             }

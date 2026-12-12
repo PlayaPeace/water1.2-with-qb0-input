@@ -139,7 +139,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[data-hIl-input]', hIlInput);
 
                 let element = document.getElementById('h-il-input');
-                if (element) element.textContent = Number(hIlInput) + 5.0;
+                if (element) element.textContent = hIlInput + " + 5 = " +  (Number(hIlInput) + 5.0);
             }
 
             if (this.hasAttribute('data-hG-input')) {

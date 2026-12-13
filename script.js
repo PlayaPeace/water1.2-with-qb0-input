@@ -460,17 +460,19 @@ for (let elem = 0; elem < inputs.length; elem++){
                 //H_l^ввод
                 if(dInput && lInput) {
                     result = findMatchingValues(qb0s, Number(dInput));
-                    hL = Number((Number(lInput) * Number(result.i)).toFixed(3));
-                    resultText = lInput + " * " + Number(result.i.toFixed(3)) + " = " + hL;
+                    if (result) {
+                        hL = Number((Number(lInput) * Number(result.i)).toFixed(3));
+                        resultText = lInput + " * " + Number(result.i.toFixed(3)) + " = " + hL;
 
-                    let text = document.getElementById('h-l-calculate');
-                    if (text) text.textContent = resultText;
+                        let text = document.getElementById('h-l-calculate');
+                        if (text) text.textContent = resultText;
 
-                    text = document.getElementById('h-l-text');
-                    if (text) text.textContent = Number(result.i.toFixed(3));
+                        text = document.getElementById('h-l-text');
+                        if (text) text.textContent = Number(result.i.toFixed(3));
 
-                    text = document.getElementById('v-text');
-                    if (text) text.textContent = Number(result.v.toFixed(3));
+                        text = document.getElementById('v-text');
+                        if (text) text.textContent = Number(result.v.toFixed(3));
+                    }
                 }
             }
 
@@ -599,7 +601,7 @@ for (let elem = 0; elem < inputs.length; elem++){
 
             if (hGeom && hIlInput && h2 && hL) {
 				let hIlInputTrue = Number(hIlInput) + 5;
-                hTr = Number(hGeom) + hIlInputTrue + 20 + Number(h2) + Number(hL);
+                hTr = Number(hGeom) + hIlInputTrue + 20 + Number(h2) + 8 + Number(hL);
                 hTr = Number(hTr.toFixed(2))
                 let text = Number(hGeom.toFixed(1)) + " + " + hIlInputTrue + " + 20 + " + h2 + " + 8 + " + Number(hL.toFixed(3)) + " = " + hTr;
                 const element = document.getElementById('htr-sum-text');
@@ -730,20 +732,49 @@ function findMatchingValues(inputQ, inputD) {
     const values = foundQ.values;
     let target = null;
 
-    // 3. Ищем строку с нужным d
-    target = values.find(item =>
-        item.d === inputD &&
-        item.v >= 0.3 &&
-        item.v <= 1.5
-    );
-
-    // 4. Если не нашли по d — ищем след подходящее v
-    if (!target) {
+    if (inputD === 50) {
+        // 3. Для d = 50 ищем скорость 0.8–1.1 м/с в текущем Q (сначала d = 50, затем d > 50)
         target = values.find(item =>
-            item.d > inputD &&
+            item.d === 50 &&
+            item.v >= 0.8 &&
+            item.v <= 1.1
+        ) || values.find(item =>
+            item.d > 50 &&
+            item.v >= 0.8 &&
+            item.v <= 1.1
+        );
+
+        // 4. Если в текущем Q нет строки в [0.8, 1.1] — берём ближайшую по Q строку таблицы для d = 50
+        if (!target) {
+            const d50Pool = sorted
+                .map(entry => {
+                    const row = entry.values.find(item => item.d === 50 && item.v >= 0.8 && item.v <= 1.1);
+                    return row ? { Q: entry.Q, ...row } : null;
+                })
+                .filter(Boolean);
+
+            if (d50Pool.length > 0) {
+                target = d50Pool.reduce((best, curr) =>
+                    Math.abs(curr.Q - inputQ) < Math.abs(best.Q - inputQ) ? curr : best
+                );
+            }
+        }
+    } else {
+        // 3. Ищем строку с нужным d
+        target = values.find(item =>
+            item.d === inputD &&
             item.v >= 0.3 &&
             item.v <= 1.5
         );
+
+        // 4. Если не нашли по d — ищем след подходящее v
+        if (!target) {
+            target = values.find(item =>
+                item.d > inputD &&
+                item.v >= 0.3 &&
+                item.v <= 1.5
+            );
+        }
     }
 
     if (!target) {
@@ -751,7 +782,7 @@ function findMatchingValues(inputQ, inputD) {
         return null;
     }
 
-    // 4. Возвращаем результат
+    // 5. Возвращаем результат
     return {
         inputQ,
         Q_used: foundQ.Q,

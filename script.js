@@ -208,33 +208,6 @@ for (let elem = 0; elem < inputs.length; elem++){
                 if (element) element.textContent = numRisers;
             }
 
-            //new part 04.02
-            if (nInput && Psb0) {
-                let nInputP = Number((nInput * Psb0).toFixed(2));
-                let element = document.getElementById('NInputP-1');
-                if (element) element.textContent = nInputP;
-
-                let a = findAlphaByNP(nInputP);
-                element = document.getElementById('aInput-1');
-                if (element) element.textContent = a;
-                element = document.getElementById('aInput-2');
-                if (element) element.textContent = a;
-
-                let qTot = 5 * 0.3 * a;
-                qTot = Number(qTot.toFixed(2));
-
-                element = document.getElementById('q-tot-1');
-                if (element) element.textContent = qTot;
-
-                element = document.getElementById('q-tot-2');
-                if (element) element.textContent = qTot;
-
-                let qS = Number(qTot) + 1.6;
-                qS = Number(qS.toFixed(2));
-                element = document.getElementById('q-s');
-                if (element) element.textContent = qS;
-            }
-
             //new part 25.11
             if (h2Input) {
                 let h1 = h2Input - 0.3;
@@ -391,6 +364,33 @@ for (let elem = 0; elem < inputs.length; elem++){
                 formulaCont='formulaPB0s';
                 canvasCont='canvasPB0s';
                 calculate(formulaPB0sText, hiddenFormulaCont,formulaCont,canvasCont);
+            }
+
+            //new part 04.02
+            if (nInput && Psb0) {
+                let nInputP = Number((nInput * Psb0).toFixed(2));
+                let element = document.getElementById('NInputP-1');
+                if (element) element.textContent = nInputP;
+
+                let a = findAlphaByNP(nInputP);
+                element = document.getElementById('aInput-1');
+                if (element) element.textContent = a;
+                element = document.getElementById('aInput-2');
+                if (element) element.textContent = a;
+
+                let qTot = 5 * 0.3 * a;
+                qTot = Number(qTot.toFixed(2));
+
+                element = document.getElementById('q-tot-1');
+                if (element) element.textContent = qTot;
+
+                element = document.getElementById('q-tot-2');
+                if (element) element.textContent = qTot;
+
+                let qS = Number(qTot) + 1.6;
+                qS = Number(qS.toFixed(2));
+                element = document.getElementById('q-s');
+                if (element) element.textContent = qS;
             }
 
             if (U && Nb1) {

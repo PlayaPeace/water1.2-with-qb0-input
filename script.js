@@ -54,9 +54,6 @@ let qb1h;
 
 let formulaHtrResult;
 let formulaHnijtResult;
-let hiddenFormulaCont;
-let formulaCont;
-let canvasCont;
 
 let sumHtr = document.querySelector('[data-sum-Htr]');
 
@@ -233,20 +230,14 @@ for (let elem = 0; elem < inputs.length; elem++){
             if (numFloors) {
                 Htr = 10+4*(numFloors-1);
                 formulaHtrResult = `H_{\\text{тр}} = 10+4*(${numFloors}-1) = ${Htr} м (3.1)`;
-                hiddenFormulaCont = 'hiddenFormulaHtr';
-                formulaCont='formulaHtr';
-                canvasCont='canvasHtr';
-                calculate(formulaHtrResult, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaHtrResult, 'formulaHtr');
             }
 
             if (numFloors && floorHeight) {
                 Hnijt = 2+floorHeight*(numFloors-1);
                 Hnijt = Number(Hnijt.toFixed(1));
                 formulaHnijtResult = `H_{\\text{ниж.т.}} = 3+${floorHeight}*(${numFloors}-1) = ${Hnijt} {\\text{м.вод.столба}}`;
-                hiddenFormulaCont = 'hiddenFormulaHnijt';
-                formulaCont='formulaHnijt';
-                canvasCont='canvasHnijt';
-                calculate(formulaHnijtResult, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaHnijtResult, 'formulaHnijt');
 
                 hGeom = Number(numFloors) * Number(floorHeight) + 0.8;
                 let element = document.getElementById('h-geom');
@@ -270,17 +261,11 @@ for (let elem = 0; elem < inputs.length; elem++){
 
             if (U && qb0 && qDB0Input) {
                 let formulaQb0Text = `q^{\\text{b0}}_{\\text{сут}} = \\frac{q^{\\text{B0}}_{\\text{сут}} * U}{1000} = \\frac{${qDB0Input} * ${U}}{1000} = ${qb0} \\frac{\\text{м³}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQb0';
-                formulaCont='formulaQb0';
-                canvasCont='canvasQb0';
-                calculate(formulaQb0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQb0Text, 'formulaQb0');
 
                 let qB0mh = Number((qb0/24).toFixed(2));
                 let formulaQB0mhText = `q^{\\text{B0}}_{\\text{ср час}} = \\frac{${qb0}}{24} = ${qB0mh} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQB0mh';
-                formulaCont='formulaQB0mh';
-                canvasCont='canvasQB0mh';
-                calculate(formulaQB0mhText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQB0mhText, 'formulaQB0mh');
 
                 // let element = document.getElementById('d-text2');
                 // if (element) element.textContent = result.d;
@@ -302,32 +287,20 @@ for (let elem = 0; elem < inputs.length; elem++){
 
             if (qDB0Input && qDB1Input) {
                 let formulaQdB0Text = `q_{\\text{сут}}^{\\text{B0}} = ${qDB0Input} \\frac{\\text{л}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQdB0';
-                formulaCont='formulaQdB0';
-                canvasCont='canvasQdB0';
-                calculate(formulaQdB0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQdB0Text, 'formulaQdB0');
 
                 let formulaQdB1Text = `q_{\\text{сут}}^{\\text{B1}} = ${qDB0Input} - 70 = ${qDB1Input} \\frac{\\text{л}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQdB1';
-                formulaCont='formulaQdB1';
-                canvasCont='canvasQdB1';
-                calculate(formulaQdB1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQdB1Text, 'formulaQdB1');
 
             }
 
             if(U && qb1 && qDB1Input) {
                 let formulaQb1Text = `q^{\\text{b1}}_{\\text{сут}} = \\frac{q^{\\text{B1}}_{\\text{сут}} * U}{1000} = \\frac{${qDB1Input} * ${U}}{1000} = ${qb1} \\frac{\\text{м³}}{\\text{сут}}`;
-                hiddenFormulaCont = 'hiddenFormulaQb1';
-                formulaCont='formulaQb1';
-                canvasCont='canvasQb1';
-                calculate(formulaQb1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQb1Text, 'formulaQb1');
 
                 let qB1mh = Number((qb1/24).toFixed(2));
                 let formulaQB1mhText = `q^{\\text{B1}}_{\\text{ср час}} = \\frac{${qb1}}{24} = ${qB1mh} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQB1mh';
-                formulaCont='formulaQB1mh';
-                canvasCont='canvasQB1mh';
-                calculate(formulaQB1mhText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQB1mhText, 'formulaQB1mh');
 
                 const Qb1mhTableElement = document.getElementById('Qb1mh-table');
                 if (Qb1mhTableElement) Qb1mhTableElement.textContent = qB1mh.toString();
@@ -360,10 +333,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 if (text) text.textContent = Psb0;
 
                 let formulaPB0sText = `\\text{1)} P_{\\text{сек}}^{\\text{BO}} = \\frac{11.6 * ${U}}{3600*${Nb0}*0.3} = ${Psb0}`;
-                hiddenFormulaCont = 'hiddenFormulaPB0s';
-                formulaCont='formulaPB0s';
-                canvasCont='canvasPB0s';
-                calculate(formulaPB0sText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaPB0sText, 'formulaPB0s');
             }
 
             //new part 04.02
@@ -400,10 +370,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[Pb1-calculate]', Pb1Calculate);
 
                 let formulaPB1sText = `\\text{2)} P_{\\text{сек}}^{\\text{B1}} = \\frac{5.1 * ${U}}{3600*${Nb1}*0.2} = ${Psb1}`;
-                hiddenFormulaCont = 'hiddenFormulaPB1s';
-                formulaCont='formulaPB1s';
-                canvasCont='canvasPB1s';
-                calculate(formulaPB1sText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaPB1sText, 'formulaPB1s');
             }
 
             if (Nb0 && Psb0) {
@@ -412,10 +379,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[NP0-calculate]', NP1)
 
                 let formulaA1NPText = `\\text{α(N}\\text{P}_с^\\text{B0}\\text{)} = α(${Nb0} * ${Psb0}) = α(${NP1})`;
-                hiddenFormulaCont = 'hiddenFormulaA1NP';
-                formulaCont='formulaA1NP';
-                canvasCont='canvasA1NP';
-                calculate(formulaA1NPText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaA1NPText, 'formulaA1NP');
 
                 //new part 25.11
                 let text = document.getElementById('P-s-B0-1');
@@ -440,10 +404,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[qb0s-calculate]', qb0sCalculate);
 
                 let formulaQsB0Text = `q_{\\text{сек}}^{\\text{B0}} = 5 * ${a} * 0.3 = ${qb0s} \\frac{\\text{л}}{\\text{с}}`;
-                hiddenFormulaCont = 'hiddenFormulaQsB0';
-                formulaCont='formulaQsB0';
-                canvasCont='canvasQsB0';
-                calculate(formulaQsB0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQsB0Text, 'formulaQsB0');
 
                 const Qb0maxsTableElement = document.getElementById('Qb0maxs-table');
                 if (Qb0maxsTableElement) Qb0maxsTableElement.textContent = qb0s;
@@ -518,10 +479,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[NP1-calculate]', NP2)
 
                 let formulaA2NPText = `\\text{α(N}\\text{P}_с^\\text{B1}\\text{)} = α(${Nb1} * ${Psb1}) = α(${NP2})`;
-                hiddenFormulaCont = 'hiddenFormulaA2NP';
-                formulaCont='formulaA2NP';
-                canvasCont='canvasA2NP';
-                calculate(formulaA2NPText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaA2NPText, 'formulaA2NP');
             }
 
             if (NP2) {
@@ -533,10 +491,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[qb1s-calculate]', qb1sCalculate);
 
                 let formulaQsB1Text = `q_{\\text{сек}}^{\\text{B1}} = 5 * ${a} * 0.2 = ${qb1s} \\frac{\\text{л}}{\\text{с}}`;
-                hiddenFormulaCont = 'hiddenFormulaQsB1';
-                formulaCont='formulaQsB1';
-                canvasCont='canvasQsB1';
-                calculate(formulaQsB1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQsB1Text, 'formulaQsB1');
 
                 const Qb1maxsTableElement = document.getElementById('Qb1maxs-table');
                 if (Qb1maxsTableElement) Qb1maxsTableElement.textContent = qb1s;
@@ -553,10 +508,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[Phb0-calculate]', Pb0Calculate);
 
                 let formulaPhb0Text = `\\text{1)} P_{\\text{ч}}^{\\text{BO}} = \\frac{3600 * 0.3 * ${Psb0}}{300} = ${Phb0}`;
-                hiddenFormulaCont = 'hiddenFormulaPhB0';
-                formulaCont='formulaPhB0';
-                canvasCont='canvasPhB0';
-                calculate(formulaPhb0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaPhb0Text, 'formulaPhB0');
             }
 
             if (Phb0 && Nb0) {
@@ -564,10 +516,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[NP3-calculate]', NP3)
 
                 let formulaA3NPText = `\\text{α(N}\\text{P}_ч^\\text{B0}\\text{)} = α(${Nb0} * ${Phb0}) = α(${NP3})`;
-                hiddenFormulaCont = 'hiddenFormulaA3NP';
-                formulaCont='formulaA3NP';
-                canvasCont='canvasA3NP';
-                calculate(formulaA3NPText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaA3NPText, 'formulaA3NP');
 
                 const Phb0Element = document.getElementById('Phb0-result');
                 const Nb0Element = document.getElementById('Nb0-result');
@@ -585,10 +534,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[qb0h-calculate]', qb0hCalculate);
 
                 let formulaQhB0Text = `q_{\\text{ч}}^{\\text{B0}} = 0.005 * ${a} * 300 = ${qb0h} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQhB0';
-                formulaCont='formulaQhB0';
-                canvasCont='canvasQhB0';
-                calculate(formulaQhB0Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQhB0Text, 'formulaQhB0');
 
                 const Qb0maxhTableElement = document.getElementById('Qb0maxh-table');
                 if (Qb0maxhTableElement) Qb0maxhTableElement.textContent = qb0h;
@@ -608,10 +554,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[Phb1-calculate]', Pb1Calculate);
 
                 let formulaPhb1Text = `\\text{2)} P_{\\text{ч}}^{\\text{B1}} = \\frac{3600 * 0.2 * ${Psb1}}{200} = ${Phb1}`;
-                hiddenFormulaCont = 'hiddenFormulaPhB1';
-                formulaCont='formulaPhB1';
-                canvasCont='canvasPhB1';
-                calculate(formulaPhb1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaPhb1Text, 'formulaPhB1');
             }
 
             if (Phb1 && Nb1) {
@@ -619,10 +562,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[NP4-calculate]', NP4)
 
                 let formulaA4NPText = `\\text{α(N}\\text{P}_ч^\\text{B1}\\text{)} = α(${Nb1} * ${Phb1}) = α(${NP4})`;
-                hiddenFormulaCont = 'hiddenFormulaA4NP';
-                formulaCont='formulaA4NP';
-                canvasCont='canvasA4NP';
-                calculate(formulaA4NPText, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaA4NPText, 'formulaA4NP');
 
                 const Phb0Element = document.getElementById('Phb1-result');
                 const Nb0Element = document.getElementById('Nb1-result');
@@ -640,10 +580,7 @@ for (let elem = 0; elem < inputs.length; elem++){
                 allValue('[qb1h-calculate]', qb1hCalculate);
 
                 let formulaQhB1Text = `q_{\\text{ч}}^{\\text{B1}} = 0.005 * ${a} * 200 = ${qb1h} \\frac{\\text{м³}}{\\text{час}}`;
-                hiddenFormulaCont = 'hiddenFormulaQhB1';
-                formulaCont='formulaQhB1';
-                canvasCont='canvasQhB1';
-                calculate(formulaQhB1Text, hiddenFormulaCont,formulaCont,canvasCont);
+                calculate(formulaQhB1Text, 'formulaQhB1');
 
                 const Qb1maxhTableElement = document.getElementById('Qb1maxh-table');
                 if (Qb1maxhTableElement) Qb1maxhTableElement.textContent = qb1h;
@@ -705,65 +642,35 @@ for (let elem = 0; elem < inputs.length; elem++){
 
 //new part 25.11
 let formulaText = `q^{\\text{sl}} = \\frac{q^{\\text{tot}}_{\\text{hr}}}{3.6} + k_s q^s_0, л/c.`;
-hiddenFormulaCont = 'hiddenFormulaQsl';
-formulaCont='formulaQsl';
-canvasCont='canvasQsl';
-calculate(formulaText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaText, 'formulaQsl');
 
 formulaText = `V \\sqrt{\\frac{h}{d}} \\geq k, (4.2)`;
-hiddenFormulaCont = 'hiddenFormulaV';
-formulaCont='formulaV';
-canvasCont='canvasV';
-calculate(formulaText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaText, 'formulaV');
 //
 
 let formulaQdText = `q_{\\text{сут}} = \\frac{q_\\text{0 сут} * U}{1000}`;
-hiddenFormulaCont = 'hiddenFormulaQd';
-formulaCont='formulaQd';
-canvasCont='canvasQd';
-calculate(formulaQdText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaQdText, 'formulaQd');
 
 let formulaQmhText = `q_{\\text{ср час}} = \\frac{q_\\text{сут}}{T} \\text{ , (3.3)}`;
-hiddenFormulaCont = 'hiddenFormulaQmh';
-formulaCont='formulaQmh';
-canvasCont='canvasQmh';
-calculate(formulaQmhText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaQmhText, 'formulaQmh');
 
 let formulaPsText = `P_{\\text{сек}} = \\frac{q_{\\text{0 час}} * \\text{U}}{3600 * \\text{N} * q_{\\text{0}}} {\\text{, (3.4) где}}`;
-hiddenFormulaCont = 'hiddenFormulaPs';
-formulaCont='formulaPs';
-canvasCont='canvasPs';
-calculate(formulaPsText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaPsText, 'formulaPs');
 
 let formulaPhText = `P_{\\text{ч}} = \\frac{P_{\\text{c}} * 3600 * q}{q_{\\text{0ч}}} {\\text{, (3.5) где}}`;
-hiddenFormulaCont = 'hiddenFormulaPh';
-formulaCont='formulaPh';
-canvasCont='canvasPh';
-calculate(formulaPhText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaPhText, 'formulaPh');
 
 let formulaTableQdText = `q_{\\text{сут.}} \\text{, } \\frac{\\text{м³}}{\\text{сут}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQd';
-formulaCont='formulaTableQd';
-canvasCont='canvasTableQd';
-calculate(formulaTableQdText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaTableQdText, 'formulaTableQd');
 
 let formulaTableQmhText = `q_{\\text{ср. час}} \\text{, } \\frac{\\text{м³}}{\\text{час}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQmh';
-formulaCont='formulaTableQmh';
-canvasCont='canvasTableQmh';
-calculate(formulaTableQmhText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaTableQmhText, 'formulaTableQmh');
 
 let formulaTableQmaxhText = `q_{\\text{max час}} \\text{, } \\frac{\\text{м³}}{\\text{час}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQmaxh';
-formulaCont='formulaTableQmaxh';
-canvasCont='canvasTableQmaxh';
-calculate(formulaTableQmaxhText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaTableQmaxhText, 'formulaTableQmaxh');
 
 let formulaTableQmaxsText = `q_{\\text{max сек.}} \\text{, } \\frac{\\text{л}}{\\text{сек}}`;
-hiddenFormulaCont = 'hiddenFormulaTableQmaxs';
-formulaCont='formulaTableQmaxs';
-canvasCont='canvasTableQmaxs';
-calculate(formulaTableQmaxsText, hiddenFormulaCont,formulaCont,canvasCont);
+calculate(formulaTableQmaxsText, 'formulaTableQmaxs');
 
 function allValue(item, value) {
     let items = document.querySelectorAll(item);
@@ -775,56 +682,10 @@ function allValue(item, value) {
     }
 }
 
-function calculate(formulaResult, hiddenFormulaCont, formulaCont, canvasCont) {
-//  var value = document.getElementById('value').value;
-    var hiddenFormulaDiv = document.getElementById(hiddenFormulaCont);
-
-    hiddenFormulaDiv.innerHTML = `$$${formulaResult}$$`;
-    MathJax.typesetPromise([hiddenFormulaDiv]).then(() => {
-        var svg = hiddenFormulaDiv.querySelector('svg');
-        var canvas = document.getElementById(canvasCont);
-        if (svg) {
-            var vb = svg.viewBox.baseVal;
-            var pad = 200;
-            var oldW = vb.width;
-            var oldH = vb.height;
-            var newW = oldW + pad * 2;
-            var newH = oldH + pad * 2;
-            var origW = parseFloat(svg.getAttribute('width'));
-            var origH = parseFloat(svg.getAttribute('height'));
-
-            svg.setAttribute('viewBox', `${vb.x - pad} ${vb.y - pad} ${newW} ${newH}`);
-            if (origW && oldW) svg.setAttribute('width', (origW * newW / oldW) + 'ex');
-            if (origH && oldH) svg.setAttribute('height', (origH * newH / oldH) + 'ex');
-
-            var xml = new XMLSerializer().serializeToString(svg);
-            var svg64 = btoa(unescape(encodeURIComponent(xml)));
-            var img64 = 'data:image/svg+xml;base64,' + svg64;
-            var img = new Image();
-            img.onload = function() {
-                // Увеличение разрешения и уменьшение размера
-                var scaleFactor = 1.1;
-                canvas.width = Math.ceil(img.width * scaleFactor);
-                canvas.height = Math.ceil(img.height * scaleFactor);
-                var ctx = canvas.getContext('2d');
-                ctx.scale(scaleFactor, scaleFactor);
-                ctx.drawImage(img, 0, 0);
-                var png = canvas.toDataURL("image/png");
-
-                var formulaDiv = document.getElementById(formulaCont);
-//		var formulaDivT = document.getElementById('testf');
-                document.getElementById(formulaCont).innerHTML = '';
-
-                var pngImg = document.createElement('img');
-                pngImg.src = png;
-                pngImg.style.maxWidth = "80%"; // Ограничение ширины изображения
-                formulaDiv.appendChild(pngImg);
-                document.getElementById(hiddenFormulaCont).innerHTML = '';
-            };
-            img.src = img64;
-
-        }
-    }).catch(err => console.error(err));
+function calculate(formulaResult, formulaId) {
+    if (typeof window.renderWordFormula === 'function') {
+        window.renderWordFormula(formulaResult, formulaId);
+    }
 }
 
 function findAlphaByNP(npValue) {

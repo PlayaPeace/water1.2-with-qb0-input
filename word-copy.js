@@ -4,6 +4,9 @@
     const OMML_NS = 'http://schemas.microsoft.com/office/2004/12/omml';
     let renderQueue = Promise.resolve();
     let mathJaxReady = false;
+    let cachedCssText = null;
+    let cachedCssRules = [];
+    let warnedMissingCss = false;
 
     function escapeXml(str) {
         return String(str)
@@ -233,45 +236,226 @@
         });
     }
 
-    function applyWordInlineStyles(root) {
-        root.querySelectorAll('.mso-normal').forEach(el => {
-            el.setAttribute('class', 'MsoNormal');
-            el.setAttribute(
-                'style',
-                "font-family:'Times New Roman',serif;font-size:14pt;line-height:150%;text-indent:1.25cm;margin:0 0 6pt 0;color:#000000;"
-            );
-        });
+    function getWordExportCss() {
+        const css = typeof window.WORD_EXPORT_CSS === 'string'
+            ? window.WORD_EXPORT_CSS.trim()
+            : '';
+        if (!css && !warnedMissingCss) {
+            warnedMissingCss = true;
+            console.warn('word-styles.js не подключён (window.WORD_EXPORT_CSS пуст)');
+        }
+        return css;
+    }
 
-        root.querySelectorAll('.mso-heading').forEach(el => {
-            el.setAttribute('class', 'MsoNormal');
-            el.setAttribute(
-                'style',
-                "font-family:'Times New Roman',serif;font-size:14pt;line-height:150%;text-align:center;margin:12pt 0 6pt 0;color:#000000;"
-            );
-        });
+    function stripCssComments(css) {
+        return String(css).replace(/\/\*[\s\S]*?\*\//g, '');
+    }
 
-        root.querySelectorAll('.chapter-heading').forEach(el => {
-            el.setAttribute(
-                'style',
-                "font-family:'Times New Roman',serif;font-size:14pt;font-weight:bold;text-align:center;margin:12pt 0;color:#000000;"
-            );
-        });
+    function splitTopLevel(text, separator) {
+        const parts = [];
+        let current = '';
+        let quote = null;
+        let parenDepth = 0;
 
-        root.querySelectorAll('.subchapter-heading, .subchapter-heading-0').forEach(el => {
-            el.setAttribute(
-                'style',
-                "font-family:'Times New Roman',serif;font-size:14pt;font-weight:bold;text-align:left;text-indent:1.25cm;margin:10pt 0 6pt 0;color:#000000;"
-            );
+        for (let i = 0; i < text.length; i++) {
+            const ch = text[i];
+            if (quote) {
+                current += ch;
+                if (ch === '\\' && i + 1 < text.length) {
+                    current += text[++i];
+                } else if (ch === quote) {
+                    quote = null;
+                }
+                continue;
+            }
+            if (ch === '\'' || ch === '"') {
+                quote = ch;
+                current += ch;
+                continue;
+            }
+            if (ch === '(') {
+                parenDepth++;
+                current += ch;
+                continue;
+            }
+            if (ch === ')' && parenDepth > 0) {
+                parenDepth--;
+                current += ch;
+                continue;
+            }
+            if (ch === separator && parenDepth === 0) {
+                parts.push(current);
+                current = '';
+                continue;
+            }
+            current += ch;
+        }
+        if (current) {
+            parts.push(current);
+        }
+        return parts;
+    }
+
+    function parseDeclarations(declText) {
+        if (!declText) return [];
+        const result = [];
+        const items = splitTopLevel(declText, ';');
+        for (const rawItem of items) {
+            const item = rawItem.trim();
+            if (!item) continue;
+            const colonIdx = item.indexOf(':');
+            if (colonIdx === -1) continue;
+
+            const prop = item.slice(0, colonIdx).trim().toLowerCase();
+            let value = item.slice(colonIdx + 1).trim();
+            if (!prop || !value) continue;
+
+            let important = false;
+            const impMatch = value.match(/^(.*?)\s*!\s*important$/i);
+            if (impMatch) {
+                important = true;
+                value = impMatch[1].trim();
+            }
+            if (!value) continue;
+
+            result.push({ prop, value, important });
+        }
+        return result;
+    }
+
+    function parseCssRules(cssText) {
+        if (cssText === cachedCssText) {
+            return cachedCssRules;
+        }
+
+        const cleaned = stripCssComments(cssText);
+        const rules = [];
+        let buffer = '';
+        let quote = null;
+        let i = 0;
+
+        while (i < cleaned.length) {
+            const ch = cleaned[i];
+
+            if (quote) {
+                buffer += ch;
+                if (ch === '\\' && i + 1 < cleaned.length) {
+                    buffer += cleaned[++i];
+                } else if (ch === quote) {
+                    quote = null;
+                }
+                i++;
+                continue;
+            }
+
+            if (ch === '\'' || ch === '"') {
+                quote = ch;
+                buffer += ch;
+                i++;
+                continue;
+            }
+
+            if (ch === ';' && buffer.trim().startsWith('@')) {
+                buffer = '';
+                i++;
+                continue;
+            }
+
+            if (ch === '{') {
+                const selector = buffer.trim();
+                buffer = '';
+                i++;
+
+                // Собираем содержимое блока с учётом вложенных { } и кавычек
+                let depth = 1;
+                let blockBody = '';
+                let blockQuote = null;
+
+                while (i < cleaned.length && depth > 0) {
+                    const bch = cleaned[i];
+                    if (blockQuote) {
+                        blockBody += bch;
+                        if (bch === '\\' && i + 1 < cleaned.length) {
+                            blockBody += cleaned[++i];
+                        } else if (bch === blockQuote) {
+                            blockQuote = null;
+                        }
+                    } else if (bch === '\'' || bch === '"') {
+                        blockQuote = bch;
+                        blockBody += bch;
+                    } else if (bch === '{') {
+                        depth++;
+                        blockBody += bch;
+                    } else if (bch === '}') {
+                        depth--;
+                        if (depth > 0) {
+                            blockBody += bch;
+                        }
+                    } else {
+                        blockBody += bch;
+                    }
+                    i++;
+                }
+
+                // @-правила (@page, @media и т.д.) не инлайним — они остаются в <style> в <head>
+                if (!selector || selector.startsWith('@')) {
+                    continue;
+                }
+
+                const declarations = parseDeclarations(blockBody);
+                if (declarations.length > 0) {
+                    rules.push({ selector, declarations });
+                }
+                continue;
+            }
+
+            buffer += ch;
+            i++;
+        }
+
+        cachedCssText = cssText;
+        cachedCssRules = rules;
+        return rules;
+    }
+
+    function mergeElementStyles(el, cssDeclarations) {
+        const inlineDecls = parseDeclarations(el.getAttribute('style') || '');
+        const merged = new Map();
+
+        for (const decl of cssDeclarations) {
+            const existing = merged.get(decl.prop);
+            if (existing && existing.important && !decl.important) {
+                continue;
+            }
+            merged.set(decl.prop, decl);
+        }
+
+        for (const decl of inlineDecls) {
+            const existing = merged.get(decl.prop);
+            if (existing && existing.important && !decl.important) {
+                continue;
+            }
+            merged.set(decl.prop, decl);
+        }
+
+        if (merged.size === 0) return;
+
+        const styleStr = Array.from(merged.values())
+            .map(d => `${d.prop}: ${d.value}${d.important ? ' !important' : ''};`)
+            .join(' ');
+        el.setAttribute('style', styleStr);
+    }
+
+    function prepareWordStructure(root) {
+        // Добавляем MsoNormal, сохраняя исходные классы до применения CSS-селекторов
+        root.querySelectorAll('.mso-normal, .mso-heading').forEach(el => {
+            el.classList.add('MsoNormal');
         });
 
         root.querySelectorAll('table').forEach(table => {
             table.setAttribute('border', '1');
             table.setAttribute('cellspacing', '0');
             table.setAttribute('cellpadding', '5');
-            table.setAttribute(
-                'style',
-                "border-collapse:collapse;font-family:'Times New Roman',serif;font-size:14pt;margin:6pt auto;"
-            );
 
             const parent = table.parentElement;
             if (parent && parent.classList.contains('table-container')) {
@@ -283,49 +467,86 @@
                 wrapper.appendChild(table);
             }
         });
+    }
 
-        root.querySelectorAll('td, th').forEach(cell => {
-            cell.setAttribute(
-                'style',
-                "border:1pt solid #000000;padding:4pt 8pt;text-align:center;font-family:'Times New Roman',serif;font-size:14pt;"
-            );
-        });
+    function applyWordStylesFromCss(root, cssText) {
+        if (!cssText) return;
+        const rules = parseCssRules(cssText);
+        const elementDecls = new Map();
 
-        root.querySelectorAll('ul').forEach(ul => {
-            ul.setAttribute(
-                'style',
-                "list-style-type:disc;margin:6pt 0 6pt 36pt;font-family:'Times New Roman',serif;font-size:14pt;line-height:150%;color:#000000;"
-            );
-        });
+        for (const rule of rules) {
+            let matched;
+            try {
+                matched = root.querySelectorAll(rule.selector);
+            } catch (err) {
+                console.warn('Некорректный CSS-селектор в word-styles.js:', rule.selector, err);
+                continue;
+            }
 
-        root.querySelectorAll('li').forEach(li => {
-            li.setAttribute(
-                'style',
-                "margin-bottom:4pt;font-family:'Times New Roman',serif;font-size:14pt;line-height:150%;color:#000000;"
-            );
+            matched.forEach(el => {
+                let list = elementDecls.get(el);
+                if (!list) {
+                    list = [];
+                    elementDecls.set(el, list);
+                }
+                for (const decl of rule.declarations) {
+                    list.push(decl);
+                }
+            });
+        }
+
+        elementDecls.forEach((decls, el) => {
+            mergeElementStyles(el, decls);
         });
     }
 
-    function buildWordDocumentHtml(bodyInnerHtml) {
+    function finalizeWordClasses(root) {
+        root.querySelectorAll('.mso-normal, .mso-heading, .word-formula-block').forEach(el => {
+            el.classList.remove('mso-normal', 'mso-heading', 'word-formula-block');
+        });
+    }
+
+    function buildWordDocumentHtml(bodyInnerHtml, cssText) {
+        const styleBlock = cssText ? `<style>\n${cssText}\n</style>` : '';
         return `<html xmlns:o="urn:schemas-microsoft-com:office:office"
 xmlns:w="urn:schemas-microsoft-com:office:word"
 xmlns:m="${OMML_NS}"
 xmlns="http://www.w3.org/TR/REC-html40">
 <head>
 <meta charset="utf-8">
-<style>
-p.MsoNormal, div.MsoNormal {
-    font-family: 'Times New Roman', serif;
-    font-size: 14pt;
-    line-height: 150%;
-    color: #000000;
-}
-</style>
+${styleBlock}
 </head>
 <body>
 ${bodyInnerHtml}
 </body>
 </html>`;
+    }
+
+    function replaceWordFormulasWithOmml(root) {
+        root.querySelectorAll('.word-formula').forEach(el => {
+            let omml = el.dataset.omml;
+            const isInline = el.dataset.inline === '1' || Boolean(el.closest('td, th'));
+            if (!omml && el.dataset.latex && window.MathJax && typeof MathJax.tex2mml === 'function') {
+                try {
+                    omml = mathmlToOmml(MathJax.tex2mml(el.dataset.latex, { display: !isInline }));
+                } catch (err) {
+                    console.error('Fallback OMML error:', err);
+                }
+            }
+            if (!omml) {
+                // Невычисленная формула (*формула*) остаётся как есть
+                return;
+            }
+
+            const conditionalOmml = `<!--[if gte msEquation 12]>${omml}<![endif]-->`;
+            const wrapper = document.createElement('div');
+            if (isInline || el.tagName === 'SPAN') {
+                wrapper.innerHTML = `<span>${conditionalOmml}</span>`;
+            } else {
+                wrapper.innerHTML = `<p class="MsoNormal word-formula-block">${conditionalOmml}</p>`;
+            }
+            el.replaceWith(wrapper.firstChild);
+        });
     }
 
     function transformFragmentForWord(fragmentRoot) {
@@ -351,35 +572,15 @@ ${bodyInnerHtml}
             .trim();
 
         resolveImageUrls(clone);
-        applyWordInlineStyles(clone);
+        replaceWordFormulasWithOmml(clone);
+        prepareWordStructure(clone);
 
-        clone.querySelectorAll('.word-formula').forEach(el => {
-            let omml = el.dataset.omml;
-            const isInline = el.dataset.inline === '1' || Boolean(el.closest('td, th'));
-            if (!omml && el.dataset.latex && window.MathJax && typeof MathJax.tex2mml === 'function') {
-                try {
-                    omml = mathmlToOmml(MathJax.tex2mml(el.dataset.latex, { display: !isInline }));
-                } catch (err) {
-                    console.error('Fallback OMML error:', err);
-                }
-            }
-            if (!omml) {
-                // Невычисленная формула (*формула*) остаётся как есть
-                return;
-            }
-
-            const conditionalOmml = `<!--[if gte msEquation 12]>${omml}<![endif]-->`;
-            const wrapper = document.createElement('div');
-            if (isInline || el.tagName === 'SPAN') {
-                wrapper.innerHTML = `<span>${conditionalOmml}</span>`;
-            } else {
-                wrapper.innerHTML = `<p class="MsoNormal" style="font-family:'Times New Roman',serif;font-size:14pt;line-height:150%;text-indent:1.25cm;margin:6pt 0;color:#000000;">${conditionalOmml}</p>`;
-            }
-            el.replaceWith(wrapper.firstChild);
-        });
+        const cssText = getWordExportCss();
+        applyWordStylesFromCss(clone, cssText);
+        finalizeWordClasses(clone);
 
         return {
-            html: buildWordDocumentHtml(clone.innerHTML),
+            html: buildWordDocumentHtml(clone.innerHTML, cssText),
             plainText
         };
     }
@@ -436,6 +637,7 @@ ${bodyInnerHtml}
         renderWordFormula,
         mathmlToOmml,
         transformFragmentForWord,
+        getWordExportCss,
         whenIdle: () => renderQueue
     };
 })();

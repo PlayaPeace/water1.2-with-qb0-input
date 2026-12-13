@@ -4,12 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Введение</title>
-    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-svg.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvg/3.0.7/umd.min.js"></script>
+    <script>
+        window.MathJax = {
+            options: {
+                enableMenu: false,
+                enableAssistiveMml: false
+            },
+            chtml: {
+                scale: 1.0
+            }
+        };
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
+<div class="no-copy">
 <label for="">Количество зданий <input type="text" placeholder="Введите количество" data-num-buildings></label><br><br>
 <label for="">Количество секций в здании <input type="text" placeholder="Введите количество" data-num-sections></label><br><br>
 <label for="">Этажность <input type="text" placeholder="Введите этажность" data-num-floors></label><br><br>
@@ -28,6 +39,7 @@
 <label for="">N приборов <input type="text" data-n-input></label><br><br>
 <!--new part 04.02-->
 <label for="">Количество стояков <input type="text" data-risers-input></label><br><br>
+</div>
 
 <h1 class="chapter-heading">
     <a name="_Toc211027131" class="chapter-anchor">
@@ -177,9 +189,7 @@
     </span>
 </p>
 
-<div id="hiddenFormulaHtr"></div>
 <div id="formulaHtr" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasHtr" style="display: none; text-indent: 1.25cm;"></canvas>
 
 
 <p class="mso-normal">
@@ -200,9 +210,7 @@
     </span>
 </p>
 
-<div id="hiddenFormulaHnijt"></div>
 <div id="formulaHnijt" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasHnijt" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -517,9 +525,7 @@
     <span class="chapter-title">Расчёт суточного расхода:</span>
 </h3>
 
-<div id="hiddenFormulaQd"></div>
 <div id="formulaQd" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQd" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <!--30.11 изменен текст ([1])-->
 <p class="mso-normal">
@@ -528,13 +534,9 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQdB0"></div>
 <div id="formulaQdB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQdB0" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaQdB1"></div>
 <div id="formulaQdB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQdB1" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -542,13 +544,9 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQb0"></div>
 <div id="formulaQb0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQb0" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaQb1"></div>
 <div id="formulaQb1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQb1" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <h3 class="subchapter-heading-0">
     <a name="_Toc211027144" class="chapter-anchor">
@@ -557,9 +555,7 @@
     <span class="chapter-title">Расчёт среднечасового расхода:</span>
 </h3>
 
-<div id="hiddenFormulaQmh"></div>
 <div id="formulaQmh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQmh" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -567,13 +563,9 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQB0mh"></div>
 <div id="formulaQB0mh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQB0mh" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaQB1mh"></div>
 <div id="formulaQB1mh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQB1mh" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <h3 class="subchapter-heading-0">
     <a name="_Toc211027145" class="chapter-anchor">
@@ -594,9 +586,7 @@
     </span>
 </p>
 
-<div id="hiddenFormulaPs"></div>
 <div id="formulaPs" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPs" style="display: none; text-indent: 1.25cm;"></canvas>
 
 
 <p class="mso-normal">
@@ -618,13 +608,9 @@
     </span>
 </p>
 
-<div id="hiddenFormulaPB0s"></div>
 <div id="formulaPB0s" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPB0s" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaA1NP"></div>
 <div id="formulaA1NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA1NP" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -632,17 +618,11 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQsB0"></div>
 <div id="formulaQsB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQsB0" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaPB1s"></div>
 <div id="formulaPB1s" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPB1s" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaA2NP"></div>
 <div id="formulaA2NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA2NP" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -650,9 +630,7 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQsB1"></div>
 <div id="formulaQsB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQsB1" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <h3 class="subchapter-heading-0">
     <a name="_Toc211027146" class="chapter-anchor">
@@ -669,13 +647,11 @@
 
 <p class="mso-normal">
     <span class="text-content">
-        Часовая вероятность действия сантехнических приборов вычисляется по формуле::
+        Часовая вероятность действия сантехнических приборов вычисляется по формуле:
     </span>
 </p>
 
-<div id="hiddenFormulaPh"></div>
 <div id="formulaPh" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPh" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <!--30.11 изменен текст-->
 <p class="mso-normal">
@@ -691,13 +667,9 @@
     </span>
 </p>
 
-<div id="hiddenFormulaPhB0"></div>
 <div id="formulaPhB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPhB0" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaA3NP"></div>
 <div id="formulaA3NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA3NP" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -705,17 +677,11 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQhB0"></div>
 <div id="formulaQhB0" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQhB0" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaPhB1"></div>
 <div id="formulaPhB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasPhB1" style="display: none; text-indent: 1.25cm;"></canvas>
 
-<div id="hiddenFormulaA4NP"></div>
 <div id="formulaA4NP" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasA4NP" style="display: none; text-indent: 1.25cm;"></canvas>
 
 <p class="mso-normal">
     <span class="text-content">
@@ -723,24 +689,7 @@
     </span>
 </p>
 
-<div id="hiddenFormulaQhB1"></div>
 <div id="formulaQhB1" style="text-indent: 1.25cm;">*формула*</div>
-<canvas id="canvasQhB1" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQd"></div>
-<canvas id="canvasTableQd" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQmh"></div>
-<canvas id="canvasTableQmh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQmaxh"></div>
-<canvas id="canvasTableQmaxh" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<div id="hiddenFormulaTableQmaxs"></div>
-<canvas id="canvasTableQmaxs" style="display: none; text-indent: 1.25cm;"></canvas>
-
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 
 <p class="mso-heading">
     <span class="text-content">
@@ -774,10 +723,6 @@
     </table>
 </div>
 
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 <!--<br clear="all" style="page-break-before: always;">-->
 <!--<br clear="all" style="page-break-before: always;">-->
 <!--<br clear="all" style="page-break-before: always;">-->
@@ -1188,12 +1133,6 @@
 
 <!--new part 25.11-->
 <br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 
 <h1 class="chapter-heading">
     <a name="_Toc211027150" class="chapter-anchor">
@@ -1337,9 +1276,7 @@
 </p>
 
 <div class="mso-heading">
-    <div id="hiddenFormulaQsl"></div>
     <div id="formulaQsl" style="text-indent: 1.25cm;">*формула*</div>
-    <canvas id="canvasQsl" style="display: none; text-indent: 1.25cm;"></canvas>
 </div>
 
 <p class="mso-normal">
@@ -1355,9 +1292,7 @@
 </p>
 
 <div class="mso-heading">
-    <div id="hiddenFormulaV"></div>
     <div id="formulaV" style="text-indent: 1.25cm;">*формула*</div>
-    <canvas id="canvasV" style="display: none; text-indent: 1.25cm;"></canvas>
 </div>
 
 <p class="mso-normal">
@@ -1410,27 +1345,6 @@
 </p>
 
 <br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 
 <h1 class="chapter-heading">
     <a name="_Toc211027154" class="chapter-anchor">
@@ -1475,18 +1389,6 @@
     </span>
 </p>
 
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 <br clear="all" style="page-break-before: always;">
 
 <h1 class="chapter-heading">
@@ -1558,25 +1460,6 @@
 <!--new part 30.11-->
 
 <br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
-<br clear="all" style="page-break-before: always;">
 
 <p class="mso-heading">
     <span class="text-content">
@@ -1635,6 +1518,7 @@
 </p>
 
 
+<script src="word-copy.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

@@ -784,6 +784,19 @@ function calculate(formulaResult, hiddenFormulaCont, formulaCont, canvasCont) {
         var svg = hiddenFormulaDiv.querySelector('svg');
         var canvas = document.getElementById(canvasCont);
         if (svg) {
+            var vb = svg.viewBox.baseVal;
+            var pad = 200;
+            var oldW = vb.width;
+            var oldH = vb.height;
+            var newW = oldW + pad * 2;
+            var newH = oldH + pad * 2;
+            var origW = parseFloat(svg.getAttribute('width'));
+            var origH = parseFloat(svg.getAttribute('height'));
+
+            svg.setAttribute('viewBox', `${vb.x - pad} ${vb.y - pad} ${newW} ${newH}`);
+            if (origW && oldW) svg.setAttribute('width', (origW * newW / oldW) + 'ex');
+            if (origH && oldH) svg.setAttribute('height', (origH * newH / oldH) + 'ex');
+
             var xml = new XMLSerializer().serializeToString(svg);
             var svg64 = btoa(unescape(encodeURIComponent(xml)));
             var img64 = 'data:image/svg+xml;base64,' + svg64;
@@ -791,8 +804,8 @@ function calculate(formulaResult, hiddenFormulaCont, formulaCont, canvasCont) {
             img.onload = function() {
                 // Увеличение разрешения и уменьшение размера
                 var scaleFactor = 1.1;
-                canvas.width = img.width * scaleFactor;
-                canvas.height = img.height * scaleFactor;
+                canvas.width = Math.ceil(img.width * scaleFactor);
+                canvas.height = Math.ceil(img.height * scaleFactor);
                 var ctx = canvas.getContext('2d');
                 ctx.scale(scaleFactor, scaleFactor);
                 ctx.drawImage(img, 0, 0);

@@ -501,8 +501,8 @@
     }
 
     function finalizeWordClasses(root) {
-        root.querySelectorAll('.mso-normal, .mso-heading, .word-formula-block').forEach(el => {
-            el.classList.remove('mso-normal', 'mso-heading', 'word-formula-block');
+        root.querySelectorAll('.mso-normal, .mso-heading, .word-formula-block, .formula-center, .formula-left, .formula-indent, .formula-right').forEach(el => {
+            el.classList.remove('mso-normal', 'mso-heading', 'word-formula-block', 'formula-center', 'formula-left', 'formula-indent', 'formula-right');
         });
     }
 
@@ -542,10 +542,47 @@ ${bodyInnerHtml}
             const wrapper = document.createElement('div');
             if (isInline || el.tagName === 'SPAN') {
                 wrapper.innerHTML = `<span>${conditionalOmml}</span>`;
+                el.replaceWith(wrapper.firstChild);
             } else {
-                wrapper.innerHTML = `<p class="MsoNormal word-formula-block">${conditionalOmml}</p>`;
+                const p = document.createElement('p');
+                p.className = 'MsoNormal word-formula-block';
+                if (el.id) {
+                    p.id = el.id;
+                }
+                el.classList.forEach(cls => {
+                    if (cls !== 'word-formula') {
+                        p.classList.add(cls);
+                    }
+                });
+                p.dataset.blockOmml = omml;
+                el.replaceWith(p);
             }
-            el.replaceWith(wrapper.firstChild);
+        });
+    }
+
+    function injectBlockOmml(root) {
+        root.querySelectorAll('p[data-block-omml]').forEach(p => {
+            const omml = p.dataset.blockOmml;
+            delete p.dataset.blockOmml;
+            if (!omml) return;
+
+            const align = (p.style.textAlign || '').trim().toLowerCase();
+            let jc = 'left';
+            if (align === 'center' || align === 'left' || align === 'right') {
+                jc = align;
+            } else if (p.classList.contains('formula-center')) {
+                jc = 'center';
+            } else if (p.classList.contains('formula-right')) {
+                jc = 'right';
+            }
+
+            const ommlPara =
+                `<m:oMathPara xmlns:m="${OMML_NS}">` +
+                    `<m:oMathParaPr><m:jc m:val="${jc}"/></m:oMathParaPr>` +
+                    omml +
+                `</m:oMathPara>`;
+
+            p.innerHTML = `<!--[if gte msEquation 12]>${ommlPara}<![endif]-->`;
         });
     }
 
@@ -577,6 +614,7 @@ ${bodyInnerHtml}
 
         const cssText = getWordExportCss();
         applyWordStylesFromCss(clone, cssText);
+        injectBlockOmml(clone);
         finalizeWordClasses(clone);
 
         return {

@@ -168,6 +168,17 @@ li::before {
     margin: 0.35em 0 !important;
 }
 
+.mso-heading .word-formula,
+.word-formula.formula-center {
+    padding-left: 0;
+    text-align: center;
+}
+
+.mso-heading .word-formula mjx-container[display="true"],
+.word-formula.formula-center mjx-container[display="true"] {
+    text-align: center !important;
+}
+
 td .word-formula,
 th .word-formula {
     display: inline-block;

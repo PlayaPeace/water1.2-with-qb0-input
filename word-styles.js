@@ -58,9 +58,36 @@ p.MsoNormal, div.MsoNormal {
     font-family: 'Times New Roman', serif;
     font-size: 14pt;
     line-height: 150%;
-    text-indent: 1.25cm;
+    text-align: left;
+    text-indent: 0;
     margin: 6pt 0;
+    margin-left: 1.25cm;
     color: #000000;
+}
+
+.mso-heading .word-formula-block,
+.word-formula-block.formula-center {
+    text-align: center;
+    text-indent: 0;
+    margin-left: 0;
+}
+
+.word-formula-block.formula-left {
+    text-align: left;
+    text-indent: 0;
+    margin-left: 0;
+}
+
+.word-formula-block.formula-indent {
+    text-align: left;
+    text-indent: 0;
+    margin-left: 1.25cm;
+}
+
+.word-formula-block.formula-right {
+    text-align: right;
+    text-indent: 0;
+    margin-left: 0;
 }
 
 table {
